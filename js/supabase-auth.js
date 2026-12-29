@@ -1,4 +1,4 @@
-import { browserStorage } from "./browser-storage.js?v=20261111-2";
+import { browserStorage } from "./browser-storage.js?v=20261229-1";
 import { createClient } from "./vendor/supabase.js";
 
 function readConfig(documentObject) {

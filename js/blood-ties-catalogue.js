@@ -1,9 +1,9 @@
-// Workbook categories with reviewed discovery classifications; update the workbook after staging play-testing.
+// Versioned editorial correction of the workbook catalogue; see the source JSON for provenance.
 export const bloodTiesCatalogue = {
-  "version": 5,
-  "effectiveDate": "2026-10-31",
-  "source": "1-Blood-Ties-Updated-23-Oct-2026.xlsm",
-  "sourceSha256": "977e67636bc3867a259b4881b2e91cb9c295bff8a32662e7f59ba828e682f105",
+  "version": 6,
+  "effectiveDate": "2026-12-30",
+  "source": "data/blood-ties-corrections/2026-12-29-remove-dg5.json",
+  "sourceSha256": "fda620946d343449b5ad048020883308c6e3e5e9f9b09be87d965ab715a873d9",
   "worksheet": "Blood Ties",
   "connections": [
     {
@@ -713,8 +713,7 @@ export const bloodTiesCatalogue = {
         "Lightning Bow",
         "D.I.E. Electrobolt",
         "Durendal",
-        "Ragnarok DG-4",
-        "Ragnarok DG-5"
+        "Ragnarok DG-4"
       ],
       "researchLink": "",
       "discovery": {

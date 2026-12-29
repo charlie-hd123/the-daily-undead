@@ -11,10 +11,10 @@ const sourceNames = [
   'blood-ties-content.js', 'blood-ties-production-content.js',
   'blood-ties-v2.js', 'blood-ties-legacy.js', 'blood-ties-discovery.js',
   'blood-ties-catalogue.js', 'blood-ties-catalogue-v1.js', 'blood-ties-catalogue-v2.js',
-  'blood-ties-catalogue-v3.js', 'blood-ties-catalogue-v4.js',
+  'blood-ties-catalogue-v3.js', 'blood-ties-catalogue-v4.js', 'blood-ties-catalogue-v5.js',
   'blood-ties-boards.js',
   'blood-ties-boards-v2.js', 'blood-ties-boards-v3.js',
-  'blood-ties-boards-v4.js',
+  'blood-ties-boards-v4.js', 'blood-ties-boards-v5.js',
 ];
 
 export async function bloodTiesSourceDigest() {

@@ -25,6 +25,12 @@ Yesterday’s Blood Ties summary lives inside the shared statistics grid. Its so
 
 `js/blood-ties-catalogue.js` contains the final 23 October workbook's 164 categories, 477 distinct answers and 902 eligible memberships from `Blood Ties!A1:U165`, the first worksheet, plus reviewed discovery classifications for the staging trial below. Definitions, families, difficulty and eligible memberships are preserved. The XLSM is read as XML; macros are never run. Imports reject incomplete categories, duplicate IDs, invalid difficulties and formula caches. Whitespace/Unicode and apostrophe-equivalent spellings are canonicalized, so equivalent answers have one visible spelling.
 
+### Electrical Wonder Weapons correction: content v6, 30 December 2026
+
+From **30 December 2026 UTC**, connection **0036 — Electrical Wonder Weapons** no longer includes **Ragnarok DG-5**. The six remaining eligible answers and every other category membership are unchanged. The owner has already removed this entry from their workbook. The exact editorial change and its original workbook digest are recorded in `data/blood-ties-corrections/2026-12-29-remove-dg5.json`.
+
+V5 catalogue and boards are archived byte-for-byte. All issued dates through 29 December, including puzzle identities and saved progress, remain unchanged in both environments. V6 recompiles future boards with the existing fairness, cooldown and scoring rules. Browser packages, the fallback generator and Worker verification use the same dated correction. No database migration or player-data change is needed.
+
 ### Softer paired trial: content v5, 31 October 2026
 
 Production activates this policy at **00:00 UTC on 31 October 2026**. It never issued staging's content v4 on 30 October, so production keeps v3 for every live date through 30 October; staging/local retain their v4 trial for that date. The shared generator uses isolated history caches selected by the existing production/staging options. Each environment seeds future cooldowns from its actual previous boards. Browser play, yesterday's connections, marketing images, anonymous result verification and account save/result replay all use the same environment selection. No production player data or old puzzle identities are migrated. The approved 2 November preview board remains identical across both histories.

@@ -1,4 +1,4 @@
-import { getUtcDateKey, isValidDateKey } from "./game-core.js?v=20261111-2";
+import { getUtcDateKey, isValidDateKey } from "./game-core.js?v=20261229-1";
 
 export const firstRedditPostDate = "2026-08-13";
 

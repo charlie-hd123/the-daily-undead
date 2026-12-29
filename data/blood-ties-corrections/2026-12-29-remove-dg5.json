@@ -1,0 +1,13 @@
+{
+  "version": 6,
+  "effectiveDate": "2026-12-30",
+  "previousVersion": 5,
+  "previousSource": "1-Blood-Ties-Updated-23-Oct-2026.xlsm",
+  "previousSourceSha256": "977e67636bc3867a259b4881b2e91cb9c295bff8a32662e7f59ba828e682f105",
+  "connectionId": "0036",
+  "connectionName": "Electrical Wonder Weapons",
+  "removeTiles": [
+    "Ragnarok DG-5"
+  ],
+  "reason": "Owner-requested correction: Ragnarok DG-5 is a Special Weapon and is no longer eligible for Electrical Wonder Weapons. All other category memberships stay unchanged."
+}

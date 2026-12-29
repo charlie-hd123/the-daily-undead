@@ -1,0 +1,14 @@
+{
+  "staging": {
+    "from": "2026-10-22",
+    "through": "2026-12-29",
+    "count": 69,
+    "sha256": "1331aef80bd4c2cbaff83e49ae9adec806e53c1caf3e68fa9b689c9759bec8a9"
+  },
+  "production": {
+    "from": "2026-10-22",
+    "through": "2026-12-29",
+    "count": 69,
+    "sha256": "3d5cd504af64b6381326791b282fd640170d82cf8b14120ec2c7d82eb23d7197"
+  }
+}

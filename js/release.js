@@ -1,4 +1,4 @@
-import { fetchWithTimeout } from "./network.js?v=20261111-2";
+import { fetchWithTimeout } from "./network.js?v=20261229-1";
 
 const buildVersionPattern = /^\d{8}-\d+$/;
 
