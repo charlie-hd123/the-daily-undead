@@ -1,7 +1,29 @@
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+
+export function createReleaseWorkspaces(root) {
+  const folders = new Set();
+  return {
+    async create(sha) {
+      if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error("A release snapshot needs a full commit SHA.");
+      const parent = path.join(root, ".release-work");
+      await mkdir(parent, { recursive: true });
+      // Each command owns a unique folder, even when another command checks
+      // the same commit. Cleanup must never remove another process's files.
+      const folder = await mkdtemp(path.join(parent, `${sha}-`));
+      folders.add(folder);
+      return folder;
+    },
+    async cleanup() {
+      await Promise.all([...folders].map(async (folder) => {
+        await rm(folder, { recursive: true, force: true });
+        folders.delete(folder);
+      }));
+    },
+  };
+}
 
 export function git(root, ...args) {
   return execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 }).trim();

@@ -5,7 +5,9 @@ import { fileURLToPath } from "node:url";
 import { buildSite, projectRoot as root } from "./build-site.mjs";
 import { generateBrowserCatalogues } from "./generate-browser-catalogues.mjs";
 import { generateBrowserBloodTiesAssets } from "./generate-browser-blood-ties.mjs";
-import { assertClean, assertPromotion, classifyChanges, commitFor, digest, git, isAncestor, isWebsiteFile, saveJson, sourceFiles, trackedFiles } from "./lib/release-tools.mjs";
+import { assertClean, assertPromotion, classifyChanges, commitFor, createReleaseWorkspaces, digest, git, isAncestor, isWebsiteFile, saveJson, sourceFiles, trackedFiles } from "./lib/release-tools.mjs";
+
+const workspaces = createReleaseWorkspaces(root);
 
 function run(command, args, cwd = root) {
   return execFileSync(command, args, { cwd, encoding: "utf8", maxBuffer: 32 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
@@ -35,8 +37,7 @@ function ensureCurrentStaging() {
 }
 
 async function snapshot(sha) {
-  const folder = path.join(root, ".release-work", sha);
-  await mkdir(folder, { recursive: true });
+  const folder = await workspaces.create(sha);
   const archive = execFileSync("git", ["archive", sha], { cwd: root, maxBuffer: 128 * 1024 * 1024 });
   const result = spawnSync("tar", ["-x", "-C", folder], { input: archive, encoding: "utf8" });
   if (result.status !== 0) throw new Error(result.stderr || "Could not extract the committed release.");
@@ -77,7 +78,7 @@ async function workerConfig(environment, build) {
   for (const database of config.d1_databases) database.migrations_dir = path.join(build.folder, "worker/migrations");
   config.vars = { ...config.vars, DEPLOYMENT_ENVIRONMENT: environment, RELEASE_COMMIT: build.staging.manifest.commit, RELEASE_API_DIGEST: build.staging.manifest.apiDigest, RELEASE_CONFIG_DIGEST: environment === "staging" ? build.staging.manifest.apiConfigurationDigest : build.production.manifest.apiConfigurationDigest };
   if (environment === "production") delete config.vars.STAGING_FIXTURES;
-  const target = path.join(root, ".release-work", build.staging.manifest.commit, `deploy-${environment}.json`);
+  const target = path.join(build.folder, `deploy-${environment}.json`);
   await saveJson(target, config);
   return target;
 }
@@ -247,4 +248,10 @@ async function main() {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch((error) => {
   console.error(error.stderr?.toString().trim() || error.message);
   process.exitCode = 1;
+}).finally(async () => {
+  try { await workspaces.cleanup(); }
+  catch (error) {
+    console.error(`Temporary release cleanup failed: ${error.message}`);
+    process.exitCode = 1;
+  }
 });
